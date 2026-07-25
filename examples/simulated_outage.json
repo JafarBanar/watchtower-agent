@@ -1,0 +1,47 @@
+[
+  {
+    "check": "checkout-api",
+    "timestamp": "2026-07-24T09:00:00+00:00",
+    "ok": true,
+    "status_code": 200,
+    "latency_ms": 84.2
+  },
+  {
+    "check": "checkout-api",
+    "timestamp": "2026-07-24T09:01:00+00:00",
+    "ok": true,
+    "status_code": 200,
+    "latency_ms": 91.7
+  },
+  {
+    "check": "checkout-api",
+    "timestamp": "2026-07-24T09:02:00+00:00",
+    "ok": false,
+    "status_code": 503,
+    "latency_ms": 2480.5,
+    "detail": "expected HTTP 200, got 503"
+  },
+  {
+    "check": "checkout-api",
+    "timestamp": "2026-07-24T09:03:00+00:00",
+    "ok": false,
+    "status_code": 503,
+    "latency_ms": 4912.3,
+    "detail": "expected HTTP 200, got 503"
+  },
+  {
+    "check": "checkout-api",
+    "timestamp": "2026-07-24T09:04:00+00:00",
+    "ok": false,
+    "status_code": 503,
+    "latency_ms": 8033.9,
+    "detail": "expected HTTP 200, got 503"
+  },
+  {
+    "check": "checkout-api",
+    "timestamp": "2026-07-24T09:06:00+00:00",
+    "ok": true,
+    "status_code": 200,
+    "latency_ms": 102.4
+  }
+]

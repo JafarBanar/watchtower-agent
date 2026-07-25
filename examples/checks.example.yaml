@@ -1,0 +1,50 @@
+# watchtower-agent example configuration
+#
+# Copy this file, adjust the checks to your services, and run:
+#   python -m watchtower check --config checks.yaml
+
+checks:
+  # 1. Plain status check: healthy means "HTTP 200 came back".
+  - name: example-homepage
+    url: https://example.com
+    expect_status: 200
+
+  # 2. Latency budget: the endpoint responds, but slower than 2500ms
+  #    counts as degraded. (httpbin's /delay/1 sleeps ~1s server-side.)
+  - name: slow-endpoint
+    url: https://httpbin.org/delay/1
+    timeout_s: 10
+    max_latency_ms: 2500
+
+  # 3. Keyword check: the body must contain a marker string. Catches the
+  #    "200 OK but serving an error page" class of failure.
+  - name: homepage-content
+    url: https://example.com
+    expect_keyword: "Example Domain"
+
+  # 4. JSON API check: walk a dotted path into the JSON response and
+  #    assert its value. Great for /health endpoints that report
+  #    per-dependency status like {"status": {"db": "up"}}.
+  - name: json-api
+    url: https://httpbin.org/json
+    json_path: slideshow.author
+    expect_value: "Yours Truly"
+
+# ---------------------------------------------------------------------------
+# Alert channels (optional). Console output is always on. Uncomment a block
+# to enable it. Secrets are never placed in this file — they are read from
+# environment variables at send time.
+# ---------------------------------------------------------------------------
+# alerts:
+#   smtp:
+#     host: smtp.example.com        # your SMTP server
+#     port: 587                     # 587 = STARTTLS, 465 = implicit TLS
+#     from: watchtower@example.com  # sender address
+#     to: oncall@example.com        # recipient address
+#     user_env: SMTP_USER           # env var holding the SMTP username
+#     password_env: SMTP_PASSWORD   # env var holding the SMTP password
+#   twilio:
+#     from_number: "+15551230000"   # your Twilio number
+#     to_number: "+15559870000"     # the phone that should get the text
+#     # Account SID and auth token are read from the TWILIO_ACCOUNT_SID
+#     # and TWILIO_AUTH_TOKEN environment variables.
